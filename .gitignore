@@ -36,4 +36,5 @@ pnpm-debug.log*
 /.ssh/
 /.viminfo
 /.wget-hsts
+/HMAmmaar/
 /upload/
