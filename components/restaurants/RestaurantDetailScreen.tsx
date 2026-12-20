@@ -99,7 +99,7 @@ export function RestaurantDetailScreen({
           ) : null}
         </div>
 
-        <SampleDataBanner />
+        {restaurant.isSampleData ? <SampleDataBanner /> : null}
       </section>
 
       {/* Detached restaurant-level photo with required attribution (never evidence) */}
@@ -115,7 +115,23 @@ export function RestaurantDetailScreen({
           />
           <figcaption className="border-t border-border px-3 py-1.5 text-[11px] leading-4 text-ink-secondary">
             Illustrative venue photo —{" "}
-            {photo.authorAttributions.map((a) => a.displayName).join(", ")}
+            {photo.authorAttributions.map((attr, idx) => (
+              <span key={`${photo.name}-attr-${idx}`}>
+                {idx > 0 ? ", " : ""}
+                {attr.uri ? (
+                  <a
+                    href={attr.uri}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-2 hover:text-ink-primary"
+                  >
+                    {attr.displayName}
+                  </a>
+                ) : (
+                  attr.displayName
+                )}
+              </span>
+            ))}
           </figcaption>
         </figure>
       ) : null}
