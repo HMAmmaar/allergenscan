@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400" role="img" aria-labelledby="title desc">
+  <title id="title">Sample restaurant interior placeholder</title>
+  <desc>Neutral architectural illustration representing a restaurant dining room. Not a real photograph.</desc>
+  <rect width="800" height="400" fill="#F4F4F1" />
+  <rect x="40" y="40" width="720" height="320" fill="#FFFFFF" stroke="#E5E5E2" stroke-width="2" />
+  <line x1="40" y1="250" x2="760" y2="250" stroke="#E5E5E2" stroke-width="2" />
+  <rect x="110" y="100" width="140" height="150" fill="#FAFAF8" stroke="#D8D8D3" stroke-width="2" />
+  <rect x="330" y="100" width="140" height="150" fill="#FAFAF8" stroke="#D8D8D3" stroke-width="2" />
+  <rect x="550" y="100" width="140" height="150" fill="#FAFAF8" stroke="#D8D8D3" stroke-width="2" />
+  <rect x="190" y="275" width="160" height="14" rx="2" fill="#E5E5E2" />
+  <rect x="450" y="275" width="160" height="14" rx="2" fill="#E5E5E2" />
+  <text x="400" y="330" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#686868">Sample venue image placeholder · Illustrative only</text>
+</svg>

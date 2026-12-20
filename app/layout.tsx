@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import { PreferencesProvider } from "@/components/common/PreferencesContext";
+import { AppShell } from "@/components/layout/AppShell";
 import "./globals.css";
 
 const inter = Inter({
@@ -15,7 +17,10 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AllergenScan",
+  title: {
+    default: "AllergenScan",
+    template: "%s · AllergenScan",
+  },
   description:
     "Evidence-based allergen and halal information aid for eating out. Always confirm with restaurant staff.",
 };
@@ -35,7 +40,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <body className="min-h-dvh bg-canvas font-sans text-ink-primary antialiased">
-        {children}
+        <PreferencesProvider>
+          <AppShell>{children}</AppShell>
+        </PreferencesProvider>
       </body>
     </html>
   );

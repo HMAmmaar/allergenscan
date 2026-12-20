@@ -28,6 +28,7 @@ pnpm-debug.log*
 /.cache/
 /.config/
 /.gemini/
+/.gitconfig
 /.gradle/
 /.local/
 /.npm/

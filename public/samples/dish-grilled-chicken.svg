@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">Sample dish image placeholder</title>
+  <desc>Neutral plate outline placeholder. Illustrative only, never evidence of ingredients or halal status.</desc>
+  <rect width="640" height="360" fill="#F4F4F1" />
+  <rect x="24" y="24" width="592" height="312" fill="#FFFFFF" stroke="#E5E5E2" stroke-width="2" />
+  <circle cx="320" cy="166" r="82" fill="#FAFAF8" stroke="#D8D8D3" stroke-width="2" />
+  <circle cx="320" cy="166" r="56" fill="none" stroke="#E5E5E2" stroke-width="2" stroke-dasharray="6 4" />
+  <text x="320" y="294" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#686868">Sample dish photo placeholder · Not evidence</text>
+</svg>
