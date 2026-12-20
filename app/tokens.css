@@ -1,0 +1,123 @@
+/* AllergenScan Design Tokens — single source of truth.
+ * See DESIGN.md for full rules and WCAG contrast pairings.
+ *
+ * STRICT SAFETY RULE:
+ * Green (--ui-success-*) is reserved EXCLUSIVELY for non-safety UI feedback
+ * (e.g. "Preferences saved", "Link copied"). Never apply green to any allergen,
+ * halal, cross-contact, or dietary result.
+ */
+
+:root {
+  /* Base neutrals & surfaces */
+  --color-canvas: #fafaf8;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f4f4f1;
+  --color-ink-primary: #171717;
+  --color-ink-secondary: #686868;
+  --color-ink-muted: #929292; /* Placeholders / disabled / decorative only */
+  --color-border: #e5e5e2;
+  --color-border-strong: #c8c8c4;
+
+  /* Safety accent — Red (contains, not_halal, critical risk) */
+  --color-risk-accent: #b43d3d;
+  --color-risk-text: #962d2d;
+  --color-risk-surface: #f8eaea;
+  --color-risk-border: #e7bdbd;
+
+  /* Safety accent — Amber (may_contain, potential_concern, source conflict) */
+  --color-caution-accent: #a66b18;
+  --color-caution-text: #7d4e0f;
+  --color-caution-surface: #f8f0df;
+  --color-caution-border: #e6ce9e;
+
+  /* Safety neutral — Declared (not_declared, positive-evidence halal) */
+  --color-neutral-status-text: #2f2f2c;
+  --color-neutral-status-strong-border: #2f2f2c;
+  --color-neutral-status-surface: #f4f4f1;
+  --color-neutral-status-border: #d8d8d3;
+
+  /* Safety neutral — Unknown / insufficient evidence */
+  --color-unknown-text: #525250;
+  --color-unknown-surface: #ffffff;
+  --color-unknown-border: #b8b8b2;
+  --pattern-unknown-hatch: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 4px,
+    rgba(23, 23, 23, 0.035) 4px,
+    rgba(23, 23, 23, 0.035) 8px
+  );
+
+  /* Allergen status semantic aliases */
+  --status-contains-text: var(--color-risk-text);
+  --status-contains-accent: var(--color-risk-accent);
+  --status-contains-bg: var(--color-risk-surface);
+  --status-contains-border: var(--color-risk-border);
+
+  --status-may-contain-text: var(--color-caution-text);
+  --status-may-contain-accent: var(--color-caution-accent);
+  --status-may-contain-bg: var(--color-caution-surface);
+  --status-may-contain-border: var(--color-caution-border);
+
+  --status-not-declared-text: var(--color-neutral-status-text);
+  --status-not-declared-bg: var(--color-neutral-status-surface);
+  --status-not-declared-border: var(--color-neutral-status-border);
+
+  --status-unknown-text: var(--color-unknown-text);
+  --status-unknown-bg: var(--color-unknown-surface);
+  --status-unknown-border: var(--color-unknown-border);
+
+  /* Halal status semantic aliases (strictly zero green) */
+  --halal-verified-text: var(--color-ink-primary);
+  --halal-verified-bg: var(--color-neutral-status-surface);
+  --halal-verified-border: var(--color-neutral-status-strong-border);
+
+  --halal-confirmed-text: var(--color-neutral-status-text);
+  --halal-confirmed-bg: var(--color-neutral-status-surface);
+  --halal-confirmed-border: var(--color-neutral-status-border);
+
+  --halal-concern-text: var(--color-caution-text);
+  --halal-concern-accent: var(--color-caution-accent);
+  --halal-concern-bg: var(--color-caution-surface);
+  --halal-concern-border: var(--color-caution-border);
+
+  --halal-not-halal-text: var(--color-risk-text);
+  --halal-not-halal-accent: var(--color-risk-accent);
+  --halal-not-halal-bg: var(--color-risk-surface);
+  --halal-not-halal-border: var(--color-risk-border);
+
+  --halal-unknown-text: var(--color-unknown-text);
+  --halal-unknown-bg: var(--color-unknown-surface);
+  --halal-unknown-border: var(--color-unknown-border);
+
+  /* Non-safety UI feedback ONLY ("saved", "copied", "cleared") */
+  --ui-success-accent: #285b45;
+  --ui-success-surface: #eaf2ec;
+  --ui-success-border: #bfd5c7;
+
+  /* Spacing scale (4px base grid) */
+  --space-1: 0.25rem; /* 4px */
+  --space-2: 0.5rem;  /* 8px */
+  --space-3: 0.75rem; /* 12px */
+  --space-4: 1rem;    /* 16px */
+  --space-5: 1.25rem; /* 20px */
+  --space-6: 1.5rem;  /* 24px */
+  --space-8: 2rem;    /* 32px */
+  --space-12: 3rem;   /* 48px */
+
+  /* Restrained radii */
+  --radius-badge: 4px;
+  --radius-control: 6px;
+  --radius-panel: 8px;
+
+  /* Layout metrics */
+  --layout-mobile-max: 480px;
+  --layout-desktop-max: 640px;
+  --header-height: 52px;
+  --bottom-nav-height: 56px;
+  --touch-target-min: 44px;
+
+  /* Focus ring & motion */
+  --focus-ring-color: var(--color-ink-primary);
+  --transition-fast: 150ms ease-out;
+}

@@ -1,0 +1,73 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --color-canvas: var(--color-canvas);
+  --color-surface: var(--color-surface);
+  --color-surface-subtle: var(--color-surface-subtle);
+  --color-ink-primary: var(--color-ink-primary);
+  --color-ink-secondary: var(--color-ink-secondary);
+  --color-ink-muted: var(--color-ink-muted);
+  --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+
+  --color-risk-accent: var(--color-risk-accent);
+  --color-risk-text: var(--color-risk-text);
+  --color-risk-surface: var(--color-risk-surface);
+  --color-risk-border: var(--color-risk-border);
+
+  --color-caution-accent: var(--color-caution-accent);
+  --color-caution-text: var(--color-caution-text);
+  --color-caution-surface: var(--color-caution-surface);
+  --color-caution-border: var(--color-caution-border);
+
+  --color-neutral-status-text: var(--color-neutral-status-text);
+  --color-neutral-status-surface: var(--color-neutral-status-surface);
+  --color-neutral-status-border: var(--color-neutral-status-border);
+
+  --color-unknown-text: var(--color-unknown-text);
+  --color-unknown-surface: var(--color-unknown-surface);
+  --color-unknown-border: var(--color-unknown-border);
+
+  /* Non-safety UI feedback only */
+  --color-ui-success: var(--ui-success-accent);
+  --color-ui-success-surface: var(--ui-success-surface);
+  --color-ui-success-border: var(--ui-success-border);
+
+  --radius-badge: var(--radius-badge);
+  --radius-control: var(--radius-control);
+  --radius-panel: var(--radius-panel);
+}
+
+html,
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring-color);
+  outline-offset: 2px;
+}
+
+.status-unknown-pattern {
+  background-color: var(--color-unknown-surface);
+  background-image: var(--pattern-unknown-hatch);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
