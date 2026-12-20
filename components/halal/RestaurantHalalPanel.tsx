@@ -21,7 +21,7 @@ export function RestaurantHalalPanel({
   return (
     <section
       aria-labelledby="restaurant-halal-heading"
-      className="rounded-[8px] border border-border bg-surface p-4"
+      className="border-t border-border pt-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2
@@ -40,23 +40,23 @@ export function RestaurantHalalPanel({
 
       {claim ? (
         <dl className="mt-3 divide-y divide-border border-t border-border text-[13px] leading-[18px]">
-          <div className="grid grid-cols-[minmax(0,120px)_minmax(0,1fr)] gap-3 py-2">
+          <div className="grid grid-cols-[minmax(0,112px)_minmax(0,1fr)] gap-3 py-2">
             <dt className="text-ink-secondary">Verification</dt>
             <dd className="min-w-0 break-words text-ink-primary">
               {VERIFICATION_LABELS[claim.verificationLevel]}
               {claim.certifyingBody ? ` · ${claim.certifyingBody}` : ""}
             </dd>
           </div>
-          <div className="grid grid-cols-[minmax(0,120px)_minmax(0,1fr)] gap-3 py-2">
+          <div className="grid grid-cols-[minmax(0,112px)_minmax(0,1fr)] gap-3 py-2">
             <dt className="text-ink-secondary">Verified scope</dt>
             <dd className="min-w-0 break-words text-ink-primary">
               {claim.verifiedScopeDescription}
             </dd>
           </div>
-          <div className="grid grid-cols-[minmax(0,120px)_minmax(0,1fr)] gap-3 py-2">
-            <dt className="text-ink-secondary">Source &amp; level</dt>
+          <div className="grid grid-cols-[minmax(0,112px)_minmax(0,1fr)] gap-3 py-2">
+            <dt className="text-ink-secondary">Source</dt>
             <dd className="min-w-0 break-words text-ink-primary">
-              {claim.sourceLabel} ({SOURCE_SCOPE_LABELS[claim.scope]} ·{" "}
+              {claim.sourceLabel} ({SOURCE_SCOPE_LABELS[claim.scope]},{" "}
               {SOURCE_TYPE_LABELS[claim.sourceType]})
               {claim.sourceUrl ? (
                 <a
@@ -72,14 +72,14 @@ export function RestaurantHalalPanel({
             </dd>
           </div>
           {claim.dateChecked ? (
-            <div className="grid grid-cols-[minmax(0,120px)_minmax(0,1fr)] gap-3 py-2">
+            <div className="grid grid-cols-[minmax(0,112px)_minmax(0,1fr)] gap-3 py-2">
               <dt className="text-ink-secondary">Date checked</dt>
               <dd className="font-mono text-[11px] leading-4 text-ink-primary tabular-nums">
                 {claim.dateChecked}
               </dd>
             </div>
           ) : null}
-          <div className="grid grid-cols-[minmax(0,120px)_minmax(0,1fr)] gap-3 pt-2">
+          <div className="grid grid-cols-[minmax(0,112px)_minmax(0,1fr)] gap-3 pt-2">
             <dt className="text-ink-secondary">Uncertainty</dt>
             <dd className="min-w-0 break-words text-ink-secondary">
               {claim.remainingUncertainty}

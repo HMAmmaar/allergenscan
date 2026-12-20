@@ -11,7 +11,7 @@ export function MyAllergiesScreen() {
 
   const handleToggle = (id: (typeof UK_EU_ALLERGENS)[number]["id"]) => {
     toggleAllergen(id);
-    setFeedback("Allergen list updated for this session.");
+    setFeedback("Saved on this device.");
   };
 
   const handleClear = () => {
@@ -29,14 +29,14 @@ export function MyAllergiesScreen() {
           My allergies
         </h1>
         <p className="text-[14px] leading-5 text-ink-secondary">
-          Selected UK/EU major allergens are highlighted first on menu items.{" "}
+          Selected UK/EU major allergens are prioritised on menu items.{" "}
           <span className="font-medium text-ink-primary">Not declared</span>{" "}
           never means allergen-free — always confirm with staff before ordering.
         </p>
       </section>
 
       <div className="flex items-center justify-between gap-3 border-y border-border py-2.5 text-[13px]">
-        <span className="font-mono text-[12px] text-ink-secondary tabular-nums">
+        <span className="text-[13px] text-ink-secondary tabular-nums">
           {selectedAllergens.length} of {UK_EU_ALLERGENS.length} selected
         </span>
 
@@ -62,7 +62,7 @@ export function MyAllergiesScreen() {
         </p>
       ) : null}
 
-      <ul className="divide-y divide-border overflow-hidden rounded-[8px] border border-border bg-surface">
+      <ul className="divide-y divide-border">
         {UK_EU_ALLERGENS.map((allergen) => (
           <li key={allergen.id}>
             <AllergenCheckboxRow
@@ -77,9 +77,9 @@ export function MyAllergiesScreen() {
         ))}
       </ul>
 
-      <p className="text-[12px] leading-4 text-ink-secondary">
-        Milestone 2 preview: selections stay in memory for this session. Local
-        device persistence (localStorage) is added in Milestone 3.
+      <p className="border-t border-border pt-3 text-[12px] leading-4 text-ink-secondary">
+        Stored locally on this device only. Nothing is sent to an account or
+        backend database.
       </p>
     </div>
   );

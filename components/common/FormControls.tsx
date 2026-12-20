@@ -20,7 +20,7 @@ export function AllergenCheckboxRow({
   return (
     <label
       htmlFor={id}
-      className="flex min-h-[52px] cursor-pointer items-start gap-3 px-4 py-3 transition-colors duration-150 hover:bg-surface-subtle/60"
+      className="flex min-h-[52px] cursor-pointer items-start gap-3 py-3 transition-colors duration-150 hover:bg-canvas/70"
     >
       <span className="flex h-[21px] shrink-0 items-center">
         <span className="group inline-grid size-5 grid-cols-1 sm:size-4">
@@ -84,8 +84,8 @@ export function PreferenceToggleRow({
     <div
       className={
         disabled
-          ? "flex min-h-[56px] items-start justify-between gap-4 px-4 py-3 opacity-60"
-          : "flex min-h-[56px] items-start justify-between gap-4 px-4 py-3"
+          ? "flex min-h-[56px] items-start justify-between gap-4 py-3 opacity-60"
+          : "flex min-h-[56px] items-start justify-between gap-4 py-3"
       }
     >
       <label

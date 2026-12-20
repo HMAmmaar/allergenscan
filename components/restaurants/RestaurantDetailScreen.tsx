@@ -47,8 +47,7 @@ export function RestaurantDetailScreen({
   const photo = restaurant.photos[0] ?? null;
 
   return (
-    <div className="space-y-4">
-      <SampleDataBanner />
+    <div className="space-y-5">
       <SafetyBanner />
 
       <section aria-labelledby="restaurant-title" className="space-y-2">
@@ -60,7 +59,7 @@ export function RestaurantDetailScreen({
             {restaurant.name}
           </h1>
           {distanceLabel ? (
-            <span className="shrink-0 font-mono text-[11px] text-ink-secondary tabular-nums">
+            <span className="shrink-0 text-[12px] text-ink-secondary tabular-nums">
               {distanceLabel}
             </span>
           ) : null}
@@ -79,7 +78,7 @@ export function RestaurantDetailScreen({
           ) : null}
           {restaurant.rating !== null ? (
             <span className="tabular-nums">
-              Rating: {restaurant.rating.toFixed(1)}
+              Rating {restaurant.rating.toFixed(1)}
               {restaurant.userRatingCount !== null
                 ? ` (${restaurant.userRatingCount})`
                 : ""}
@@ -94,16 +93,18 @@ export function RestaurantDetailScreen({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-ink-primary underline underline-offset-2 hover:text-ink-secondary"
             >
-              <span>Official website</span>
+              <span>Website</span>
               <ExternalLink className="size-3 shrink-0" strokeWidth={1.75} aria-hidden="true" />
             </a>
           ) : null}
         </div>
+
+        <SampleDataBanner />
       </section>
 
       {/* Detached restaurant-level photo with required attribution (never evidence) */}
       {photo?.proxyUrl ? (
-        <figure className="overflow-hidden rounded-[8px] border border-border bg-surface">
+        <figure className="overflow-hidden rounded-[6px] border border-border bg-surface-subtle">
           <Image
             src={photo.proxyUrl}
             alt={`Illustrative venue image for ${restaurant.name}`}
@@ -112,17 +113,22 @@ export function RestaurantDetailScreen({
             unoptimized
             className="h-auto w-full object-cover"
           />
-          <figcaption className="border-t border-border px-3 py-2 text-[11px] leading-4 text-ink-secondary">
-            Illustrative venue photo ·{" "}
+          <figcaption className="border-t border-border px-3 py-1.5 text-[11px] leading-4 text-ink-secondary">
+            Illustrative venue photo —{" "}
             {photo.authorAttributions.map((a) => a.displayName).join(", ")}
           </figcaption>
         </figure>
       ) : null}
 
-      {/* Menu & branch provenance summary */}
+      {/* Surface source conflicts prominently without silently resolving */}
+      {analysis.conflicts.map((conflict) => (
+        <SourceConflictCallout key={conflict.id} conflict={conflict} />
+      ))}
+
+      {/* Menu & branch provenance — hairline key-value rows directly on page */}
       <section
         aria-labelledby="provenance-heading"
-        className="rounded-[8px] border border-border bg-surface p-4"
+        className="border-t border-border pt-5"
       >
         <h2
           id="provenance-heading"
@@ -167,11 +173,6 @@ export function RestaurantDetailScreen({
         </dl>
       </section>
 
-      {/* Surface source conflicts prominently without silently resolving */}
-      {analysis.conflicts.map((conflict) => (
-        <SourceConflictCallout key={conflict.id} conflict={conflict} />
-      ))}
-
       {/* Restaurant halal summary — strictly separate from allergen menu */}
       <RestaurantHalalPanel assessment={restaurant.halalAssessment} />
 
@@ -191,7 +192,10 @@ export function RestaurantDetailScreen({
       ) : null}
 
       {/* Menu items section */}
-      <section aria-labelledby="menu-heading" className="space-y-3">
+      <section
+        aria-labelledby="menu-heading"
+        className="space-y-3 border-t border-border pt-5"
+      >
         <div className="flex items-baseline justify-between gap-2">
           <h2
             id="menu-heading"
@@ -200,14 +204,14 @@ export function RestaurantDetailScreen({
             Menu items
           </h2>
           {analysis.items.length > 0 ? (
-            <span className="font-mono text-[11px] text-ink-secondary tabular-nums">
+            <span className="text-[12px] text-ink-secondary tabular-nums">
               {filteredItems.length} of {analysis.items.length}
             </span>
           ) : null}
         </div>
 
         {analysis.items.length === 0 ? (
-          <div className="status-unknown-pattern rounded-[8px] border border-dashed border-unknown-border px-4 py-6">
+          <div className="status-unknown-pattern rounded-[6px] border border-dashed border-unknown-border px-4 py-6">
             <p className="text-[14px] font-medium text-ink-primary">
               No usable menu available for this branch
             </p>
@@ -258,13 +262,17 @@ export function RestaurantDetailScreen({
             </div>
 
             {filteredItems.length === 0 ? (
-              <p className="rounded-[8px] border border-border bg-surface px-4 py-6 text-center text-[13px] text-ink-secondary">
+              <p className="border-t border-border py-6 text-center text-[13px] text-ink-secondary">
                 No dishes match “{dishQuery}”.
               </p>
             ) : (
-              <ul className="divide-y divide-border overflow-hidden rounded-[8px] border border-border bg-surface">
+              <ul className="divide-y divide-border border-t border-border">
                 {filteredItems.map((item) => (
-                  <DishListRow key={item.id} item={item} />
+                  <DishListRow
+                    key={item.id}
+                    item={item}
+                    restaurantHalal={restaurant.halalAssessment}
+                  />
                 ))}
               </ul>
             )}

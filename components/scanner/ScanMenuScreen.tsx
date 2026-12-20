@@ -17,7 +17,6 @@ import {
 import { SAMPLE_SCAN_RESULT } from "@/lib/mocks/sample-data";
 import { SOURCE_TYPE_LABELS } from "@/lib/utils/format";
 import { cn } from "@/lib/utils/cn";
-import { SampleDataBanner } from "@/components/common/SampleDataBanner";
 import { SafetyBanner } from "@/components/common/SafetyBanner";
 import { DishListRow } from "@/components/menus/DishListRow";
 
@@ -84,8 +83,7 @@ export function ScanMenuScreen() {
   };
 
   return (
-    <div className="space-y-4">
-      <SampleDataBanner />
+    <div className="space-y-5">
       <SafetyBanner />
 
       <section aria-labelledby="scan-heading" className="space-y-1">
@@ -105,7 +103,7 @@ export function ScanMenuScreen() {
       <div
         role="radiogroup"
         aria-label="Menu input method"
-        className="grid grid-cols-3 gap-1 rounded-[8px] border border-border bg-surface-subtle p-1"
+        className="grid grid-cols-3 gap-1 rounded-[6px] border border-border bg-surface-subtle p-1"
       >
         {(
           [
@@ -128,7 +126,7 @@ export function ScanMenuScreen() {
                 setActionNotice(null);
               }}
               className={cn(
-                "flex min-h-[40px] items-center justify-center gap-1.5 rounded-[6px] px-2 text-[13px] font-medium transition-colors duration-150 select-none",
+                "flex min-h-[40px] items-center justify-center gap-1.5 rounded-[4px] px-2 text-[13px] font-medium transition-colors duration-150 select-none",
                 isSelected
                   ? "border border-border bg-surface text-ink-primary"
                   : "border border-transparent text-ink-secondary hover:text-ink-primary",
@@ -141,8 +139,8 @@ export function ScanMenuScreen() {
         })}
       </div>
 
-      {/* Active input panel */}
-      <section className="rounded-[8px] border border-border bg-surface p-4">
+      {/* Active input panel — directly on the sheet, no extra nested card */}
+      <section className="space-y-3">
         {inputMode === "camera" ? (
           <div className="space-y-3">
             <h2 className="text-[15px] leading-[22px] font-semibold text-ink-primary">
@@ -198,11 +196,11 @@ export function ScanMenuScreen() {
             </div>
 
             {selectedFile ? (
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-[6px] border border-border bg-surface-subtle px-3 py-2 text-[13px]">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-y border-border py-2 text-[13px]">
                 <span className="min-w-0 truncate text-ink-primary">
                   {selectedFile.name}
                 </span>
-                <span className="shrink-0 font-mono text-[11px] text-ink-secondary tabular-nums">
+                <span className="shrink-0 text-[12px] text-ink-secondary tabular-nums">
                   {selectedFile.sizeLabel}
                 </span>
               </div>
@@ -264,7 +262,7 @@ export function ScanMenuScreen() {
         {validationError ? (
           <p
             role="alert"
-            className="mt-3 flex items-start gap-2 rounded-[6px] border border-risk-border bg-risk-surface px-3 py-2 text-[13px] leading-[18px] text-risk-text"
+            className="flex items-start gap-2 rounded-[6px] border border-risk-border bg-risk-surface px-3 py-2 text-[13px] leading-[18px] text-risk-text"
           >
             <AlertCircle
               className="mt-0.5 size-4 shrink-0 text-risk-accent"
@@ -279,23 +277,24 @@ export function ScanMenuScreen() {
           <p
             role="status"
             aria-live="polite"
-            className="mt-3 rounded-[6px] border border-border bg-surface-subtle px-3 py-2 text-[12px] leading-4 text-ink-secondary"
+            className="text-[12px] leading-4 text-ink-secondary"
           >
             {actionNotice}
           </p>
         ) : null}
       </section>
 
-      {/* Milestone 2 static state preview selector */}
-      <section aria-labelledby="preview-states-heading" className="space-y-3 pt-1">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2
-            id="preview-states-heading"
-            className="text-[13px] font-medium text-ink-secondary"
-          >
-            Preview scan states (Milestone 2)
-          </h2>
-        </div>
+      {/* Quiet state preview strip (until Milestone 5/6 live pipeline wires up) */}
+      <section
+        aria-labelledby="preview-states-heading"
+        className="space-y-3 border-t border-border pt-5"
+      >
+        <h2
+          id="preview-states-heading"
+          className="text-[12px] font-medium text-ink-secondary"
+        >
+          Sample extraction states
+        </h2>
 
         <div
           role="radiogroup"
@@ -333,7 +332,7 @@ export function ScanMenuScreen() {
           <div
             role="status"
             aria-live="polite"
-            className="rounded-[8px] border border-border bg-surface p-4"
+            className="border-t border-border pt-4"
           >
             <div className="flex items-center gap-2 text-[14px] font-medium text-ink-primary">
               <Loader2 className="size-4 shrink-0 animate-spin text-ink-secondary" strokeWidth={1.75} aria-hidden="true" />
@@ -349,7 +348,7 @@ export function ScanMenuScreen() {
         {previewState === "error" ? (
           <div
             role="alert"
-            className="rounded-[8px] border border-risk-border bg-risk-surface p-4 text-[13px] leading-[18px] text-risk-text"
+            className="rounded-[6px] border border-risk-border bg-risk-surface p-3.5 text-[13px] leading-[18px] text-risk-text"
           >
             <div className="flex items-start gap-2">
               <AlertCircle
@@ -370,7 +369,7 @@ export function ScanMenuScreen() {
         ) : null}
 
         {previewState === "empty" ? (
-          <div className="status-unknown-pattern rounded-[8px] border border-dashed border-unknown-border p-4">
+          <div className="status-unknown-pattern rounded-[6px] border border-dashed border-unknown-border p-4">
             <p className="text-[14px] font-medium text-ink-primary">
               No usable menu items found
             </p>
@@ -392,8 +391,8 @@ export function ScanMenuScreen() {
 
 function ScanResultPreview({ result }: { result: MenuAnalysisResult }) {
   return (
-    <div className="space-y-3">
-      <div className="rounded-[8px] border border-border bg-surface p-3.5 text-[13px] leading-[18px]">
+    <div className="space-y-3 border-t border-border pt-4">
+      <div className="text-[13px] leading-[18px]">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h3 className="text-[15px] font-semibold text-ink-primary">
             {result.restaurantName}
@@ -403,9 +402,9 @@ function ScanResultPreview({ result }: { result: MenuAnalysisResult }) {
           </span>
         </div>
         <p className="mt-1 text-ink-secondary">
-          {SOURCE_TYPE_LABELS[result.source.sourceType]} ·{" "}
-          {result.source.sourceLabel} ·{" "}
-          {SOURCE_COMPLETENESS_LABELS[result.source.sourceCompleteness]}
+          {SOURCE_TYPE_LABELS[result.source.sourceType]},{" "}
+          {result.source.sourceLabel} (
+          {SOURCE_COMPLETENESS_LABELS[result.source.sourceCompleteness]})
         </p>
       </div>
 
@@ -423,9 +422,13 @@ function ScanResultPreview({ result }: { result: MenuAnalysisResult }) {
         </div>
       ) : null}
 
-      <ul className="divide-y divide-border overflow-hidden rounded-[8px] border border-border bg-surface">
+      <ul className="divide-y divide-border border-t border-border">
         {result.items.map((item) => (
-          <DishListRow key={item.id} item={item} />
+          <DishListRow
+            key={item.id}
+            item={item}
+            restaurantHalal={result.restaurantHalal}
+          />
         ))}
       </ul>
     </div>

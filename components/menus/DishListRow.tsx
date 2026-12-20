@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { ChevronDown, ChevronUp } from "lucide-react";
-import type { DishAllergenAssessment, MenuItem } from "@/types";
+import type { MenuItem, RestaurantHalalAssessment } from "@/types";
 import { SOURCE_COMPLETENESS_LABELS } from "@/types";
 import {
   HALAL_RISK_FACTOR_LABELS,
@@ -11,57 +11,58 @@ import {
   SOURCE_TYPE_LABELS,
   getAllergenLabel,
 } from "@/lib/utils/format";
+import { evaluateDishSafety } from "@/lib/safety";
 import { usePreferences } from "@/components/common/PreferencesContext";
 import { AllergenStatusBadge } from "@/components/allergens/AllergenStatusBadge";
 import { CrossContactRow } from "@/components/allergens/CrossContactRow";
 import { DishHalalBadge } from "@/components/halal/HalalStatusBadge";
 
+const DEFAULT_RESTAURANT_HALAL: RestaurantHalalAssessment = {
+  status: "unknown",
+  evidence: null,
+  evidenceType: "unknown",
+  claim: null,
+};
+
 /**
- * Expandable dish row keeping Allergens and Halal strictly separate.
- * Dish photos (when present) live in a detached footer block labelled as
- * illustrative only, ensuring equal status prominence with or without a photo.
+ * Expandable dish row powered by the deterministic `evaluateDishSafety()` engine.
+ * Keeps Allergens and Halal strictly separate, with detached illustrative photos.
  */
-export function DishListRow({ item }: { item: MenuItem }) {
+export function DishListRow({
+  item,
+  restaurantHalal = DEFAULT_RESTAURANT_HALAL,
+}: {
+  item: MenuItem;
+  restaurantHalal?: RestaurantHalalAssessment;
+}) {
   const [expanded, setExpanded] = useState(false);
-  const { selectedAllergens } = usePreferences();
+  const { allergenProfile, halalPreferences } = usePreferences();
 
   const panelId = `dish-details-${item.id}`;
+  const evaluation = evaluateDishSafety(
+    item,
+    restaurantHalal,
+    allergenProfile,
+    halalPreferences,
+  );
 
-  const matchedUserAllergens: DishAllergenAssessment[] =
-    selectedAllergens.length > 0
-      ? selectedAllergens.map((allergenId) => {
-          const existing = item.allergens.find((a) => a.allergen === allergenId);
-          if (existing) {
-            return existing;
-          }
-          // Missing entry in full chart = not_declared; otherwise unknown.
-          const fallbackStatus =
-            item.sourceCompleteness === "full_allergen_matrix" ||
-            item.sourceCompleteness === "ingredient_list"
-              ? "not_declared"
-              : "unknown";
-          return {
-            allergen: allergenId,
-            status: fallbackStatus,
-            evidence:
-              fallbackStatus === "not_declared"
-                ? "Not listed in this source (does not prove absence)."
-                : "Insufficient source information to classify this allergen.",
-            evidenceType: "unknown",
-            sourceCompleteness: item.sourceCompleteness,
-          };
-        })
-      : [];
+  const selectedMatches = [
+    ...evaluation.allergen.containsMatches,
+    ...evaluation.allergen.mayContainMatches,
+    ...evaluation.allergen.unknownMatches,
+    ...evaluation.allergen.notDeclaredMatches,
+  ];
 
-  const summaryAllergens =
-    selectedAllergens.length > 0 ? matchedUserAllergens : item.allergens.slice(0, 3);
-  const hiddenCount =
-    selectedAllergens.length > 0
-      ? 0
-      : Math.max(0, item.allergens.length - summaryAllergens.length);
+  const hasSelectedAllergens = allergenProfile.selectedAllergens.length > 0;
+  const summaryAllergens = hasSelectedAllergens
+    ? selectedMatches
+    : item.allergens.slice(0, 3);
+  const hiddenCount = hasSelectedAllergens
+    ? 0
+    : Math.max(0, item.allergens.length - summaryAllergens.length);
 
   return (
-    <li className="px-4 py-3.5">
+    <li className="py-4">
       <button
         type="button"
         aria-expanded={expanded}
@@ -93,9 +94,9 @@ export function DishListRow({ item }: { item: MenuItem }) {
         </div>
 
         {/* Strictly separate row 1: Allergens */}
-        <div className="mt-2.5 flex flex-col gap-1.5">
+        <div className="mt-3 flex flex-col gap-1.5">
           <span className="text-[12px] leading-4 font-medium text-ink-secondary">
-            {selectedAllergens.length > 0
+            {hasSelectedAllergens
               ? "Allergens (your selections)"
               : `Allergens (${SOURCE_COMPLETENESS_LABELS[item.sourceCompleteness]})`}
           </span>
@@ -126,7 +127,7 @@ export function DishListRow({ item }: { item: MenuItem }) {
         </div>
 
         {/* Strictly separate row 2: Halal (zero green, never merged with allergens) */}
-        <div className="mt-2.5 flex flex-col gap-1.5">
+        <div className="mt-3 flex flex-col gap-1.5">
           <span className="text-[12px] leading-4 font-medium text-ink-secondary">
             Halal
           </span>
@@ -135,7 +136,12 @@ export function DishListRow({ item }: { item: MenuItem }) {
               status={item.halal.status}
               evidenceType={item.halal.evidenceType}
             />
-            {item.halal.riskFactors.length > 0 ? (
+            {evaluation.halal.matchesUserCriteria === "concern_or_conflict" &&
+            evaluation.halal.reasons[0] ? (
+              <span className="min-w-0 break-words text-[12px] leading-4 text-caution-text">
+                {evaluation.halal.reasons[0]}
+              </span>
+            ) : item.halal.riskFactors.length > 0 ? (
               <span className="min-w-0 break-words text-[12px] leading-4 text-ink-secondary">
                 {HALAL_RISK_FACTOR_LABELS[item.halal.riskFactors[0]!]}
               </span>
@@ -165,7 +171,7 @@ export function DishListRow({ item }: { item: MenuItem }) {
       {expanded ? (
         <div
           id={panelId}
-          className="mt-3 space-y-3 border-t border-border pt-3 text-[13px] leading-[18px]"
+          className="mt-3.5 space-y-3.5 border-t border-border pt-3.5 text-[13px] leading-[18px]"
         >
           {item.declaredIngredients.length > 0 ? (
             <div>
@@ -222,7 +228,13 @@ export function DishListRow({ item }: { item: MenuItem }) {
               {item.halal.evidence ??
                 "No halal verification evidence is available for this dish."}
             </p>
-            {item.halal.riskFactors.length > 0 ? (
+            {evaluation.halal.reasons.length > 0 && halalPreferences.enabled ? (
+              <ul className="mt-1 list-disc space-y-0.5 pl-4 text-ink-secondary">
+                {evaluation.halal.reasons.map((reason, idx) => (
+                  <li key={`${item.id}-halal-reason-${idx}`}>{reason}</li>
+                ))}
+              </ul>
+            ) : item.halal.riskFactors.length > 0 ? (
               <ul className="mt-1 list-disc space-y-0.5 pl-4 text-ink-secondary">
                 {item.halal.riskFactors.map((factor) => (
                   <li key={`${item.id}-risk-${factor}`}>
@@ -233,14 +245,14 @@ export function DishListRow({ item }: { item: MenuItem }) {
             ) : null}
             {item.halal.claim ? (
               <p className="mt-1.5 text-[12px] text-ink-secondary">
-                {item.halal.claim.sourceLabel} ({SOURCE_SCOPE_LABELS[item.halal.claim.scope]} ·{" "}
+                {item.halal.claim.sourceLabel} ({SOURCE_SCOPE_LABELS[item.halal.claim.scope]},{" "}
                 {SOURCE_TYPE_LABELS[item.halal.claim.sourceType]}
                 {item.halal.claim.certifyingBody
-                  ? ` · ${item.halal.claim.certifyingBody}`
+                  ? `, ${item.halal.claim.certifyingBody}`
                   : ""}
                 {item.halal.claim.dateChecked ? (
                   <>
-                    {" · "}
+                    {", "}
                     <span className="font-mono text-[11px] tabular-nums">
                       {item.halal.claim.dateChecked}
                     </span>
@@ -252,14 +264,14 @@ export function DishListRow({ item }: { item: MenuItem }) {
           </div>
 
           {item.rawSourceText ? (
-            <div className="rounded-[6px] border border-border bg-surface-subtle px-3 py-2">
-              <p className="text-[12px] font-medium text-ink-secondary">
+            <blockquote className="border-l-2 border-border-strong pl-3 text-[12px] leading-4 text-ink-secondary">
+              <span className="block font-medium text-ink-primary">
                 Source excerpt
-              </p>
-              <p className="mt-0.5 text-[12px] leading-4 text-ink-primary break-words">
+              </span>
+              <span className="mt-0.5 block break-words">
                 “{item.rawSourceText}”
-              </p>
-            </div>
+              </span>
+            </blockquote>
           ) : null}
 
           <p className="text-[12px] leading-4 text-ink-secondary">
